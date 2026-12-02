@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Johnny Pieretti | AI Engineer & Systems Designer</title>
+    <meta name="description" content="Johnny Pieretti — AI Engineer & Systems Designer. Architecting agentic workflows and AI systems to bridge digital intelligence and physical reality. 20 years in industrial HVAC/R, permaculture design, off-grid living.">
+    <meta name="theme-color" content="#1E1E1E">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <meta property="og:title" content="Johnny Pieretti | AI Engineer & Systems Designer">
+    <meta property="og:description" content="Architecting agentic workflows and AI systems to bridge digital intelligence and physical reality. 20 years in industrial HVAC/R, permaculture design, off-grid living.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pieretti.codes/">
+    <meta name="twitter:card" content="summary">
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
     <style>
         :root {
             /* Dark Mode - Granite Spec */
@@ -43,21 +52,49 @@
 
         section {
             padding: 5rem 0;
-            opacity: 0;
-            transform: translateY(30px);
             transition: var(--transition);
         }
 
-        section.visible {
-            opacity: 1;
-            transform: translateY(0);
+        /* Anchor targets clear the fixed header */
+        section[id] {
+            scroll-margin-top: 4.5rem;
+        }
+
+        /* Sections hidden only when JS is active and not yet revealed — no-JS shows everything */
+        html.js section:not(.hero):not(.visible) {
+            opacity: 0;
+            transform: translateY(30px);
         }
 
         /* Hero stays visible immediately above the fold */
         section.hero {
-            opacity: 1;
-            transform: none;
             padding-top: 4rem;
+        }
+
+        /* Skip link — keyboard users only */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 1rem;
+            background: var(--accent);
+            color: #1E1E1E;
+            padding: 0.6rem 1rem;
+            border-radius: 0 0 8px 8px;
+            font-weight: 700;
+            text-decoration: none;
+            z-index: 2000;
+            transition: top 0.2s ease;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Focus visibility — keyboard users */
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 4px;
         }
 
         /* Navigation */
@@ -98,6 +135,37 @@
             color: var(--accent);
         }
 
+        /* Hamburger toggle — mobile only */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
         /* Hero Section - Granite Spec */
         .hero {
             min-height: 60vh;
@@ -106,10 +174,6 @@
             justify-content: center;
             align-items: flex-start;
             border-bottom: 1px solid var(--border);
-        }
-
-        @media (max-width: 768px) {
-            .hero { min-height: 80vh; }
         }
 
         h1 {
@@ -124,7 +188,8 @@
             font-size: clamp(1rem, 3vw, 1.5rem);
             color: var(--accent);
             font-weight: 400;
-            max-width: 600px;
+            max-width: 560px;
+            text-wrap: balance;
         }
 
         /* Grid System - Granite Spec */
@@ -155,6 +220,12 @@
             padding-left: 1rem;
         }
 
+        /* Centered contact card — drop the left accent bar */
+        #contact .card h2 {
+            border-left: none;
+            padding-left: 0;
+        }
+
         h3 {
             color: var(--heading);
             margin-bottom: 0.5rem;
@@ -163,7 +234,7 @@
         .tag {
             display: inline-block;
             background: var(--accent);
-            color: white;
+            color: #1E1E1E;
             padding: 0.2rem 0.6rem;
             border-radius: 4px;
             font-size: 0.75rem;
@@ -186,6 +257,11 @@
         }
 
         /* Timeline/Experience */
+        ol.timeline {
+            list-style: none;
+            padding: 0;
+        }
+
         .timeline-item {
             position: relative;
             padding-left: 2rem;
@@ -207,11 +283,37 @@
         /* Footer */
         footer {
             padding: 3rem 0;
-            border-top: 1px solid var(--border);
             text-align: center;
             font-size: 0.9rem;
             color: var(--text);
             opacity: 0.7;
+        }
+
+        .footer-rule {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.25rem;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a {
+            color: var(--text);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
         }
 
         /* Jelly UI - Smooth Interaction Styles */
@@ -219,7 +321,7 @@
             display: inline-block;
             padding: 0.8rem 1.5rem;
             background: var(--accent);
-            color: #fff;
+            color: #1E1E1E;
             text-decoration: none;
             border-radius: 50px;
             font-weight: 600;
@@ -237,14 +339,52 @@
             transform: scale(0.9, 1.15);
             transition: all 0.1s;
         }
+
+        /* Mobile navigation */
+        @media (max-width: 768px) {
+            .nav-toggle { display: flex; }
+
+            .nav-links {
+                position: absolute;
+                top: 4rem;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                gap: 0.25rem;
+                padding: 0.75rem 2rem 1.25rem;
+                display: none;
+            }
+
+            .nav-links.open { display: flex; }
+
+            .nav-links a {
+                display: block;
+                padding: 0.5rem 0;
+                font-size: 1rem;
+            }
+        }
+
+        /* Respect reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            section, .btn, .card, .nav-links a, .footer-links a { transition: none !important; }
+            html.js section:not(.hero):not(.visible) { opacity: 1 !important; transform: none !important; }
+        }
     </style>
 </head>
 <body>
 
+    <a href="#main" class="skip-link">Skip to content</a>
+
     <header>
-        <nav class="container">
+        <nav class="container" aria-label="Primary">
             <div style="font-weight: 800; letter-spacing: -1px; font-size: 1.2rem;">JP.</div>
-            <ul class="nav-links">
+            <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="primaryNav">
                 <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#skills">Skills</a></li>
@@ -253,7 +393,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="main" tabindex="-1">
         <!-- Hero Section -->
         <section id="home" class="hero container visible">
             <h1>Johnny Pieretti</h1>
@@ -285,41 +425,43 @@
         <!-- Experience Section -->
         <section id="experience" class="container">
             <h2>Journey</h2>
-            <div class="timeline-item">
-                <span class="tag">Present</span>
-                <h3>AI Engineering Student</h3>
-                <p>Focusing on local model inference, retrieval-augmented generation (RAG), and full-stack AI integration. Bridging the gap between deterministic code and self-hosted, probabilistic intelligence.</p>
-            </div>
-            <div class="timeline-item">
-                <span class="tag">2023 — 2025</span>
-                <h3>Caretaker & Permaculture Design Student</h3>
-                <p>IHSS Employee | Shasta-Trinity National Forest, California</p>
-                <ul style="margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.8;">
-                    <li>Lived full-time on-site across a 40-acre off-grid homestead, providing dedicated in-home supportive services (IHSS) and daily care for an elderly resident.</li>
-                    <li>Maintained autonomous off-grid infrastructure—solar arrays, micro-hydro/water storage, backup generators, and forestry fire-mitigation perimeters.</li>
-                    <li>Applied permaculture design principles to build regenerative soil systems, closed-loop water catchment, and resilient food-forest ecosystems.</li>
-                </ul>
-            </div>
-            <div class="timeline-item">
-                <span class="tag">2020 — 2022</span>
-                <h3>Facilities Manager</h3>
-                <p>Casino & Gaming Operations | San Francisco Bay Area</p>
-                <ul style="margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.8;">
-                    <li>Directed 24/7 facility infrastructure for a high-volume casino complex, overseeing mission-critical HVAC, high-voltage electrical, plumbing, and life-safety systems.</li>
-                    <li>Led cross-functional maintenance teams and vendor contractors to ensure zero-downtime operation across gaming floors and hospitality spaces.</li>
-                    <li>Managed preventative maintenance schedules, capital upgrades, and strict regulatory safety compliance under continuous public occupancy.</li>
-                </ul>
-            </div>
-            <div class="timeline-item">
-                <span class="tag">2003 — 2020</span>
-                <h3>Lead HVAC/R Technician</h3>
-                <p>Commercial & Industrial Systems | San Francisco Bay Area</p>
-                <ul style="margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.8;">
-                    <li>Diagnosed and repaired complex industrial cooling and heating loops.</li>
-                    <li>Managed high-stakes mechanical logic for large-scale facilities.</li>
-                    <li>Expertise in thermal dynamics and pressure-controlled systems.</li>
-                </ul>
-            </div>
+            <ol class="timeline">
+                <li class="timeline-item">
+                    <span class="tag">Present</span>
+                    <h3>AI Engineering Student</h3>
+                    <p>Focusing on local model inference, retrieval-augmented generation (RAG), and full-stack AI integration. Bridging the gap between deterministic code and self-hosted, probabilistic intelligence.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="tag">2023 — 2025</span>
+                    <h3>Caretaker & Permaculture Design Student</h3>
+                    <p>IHSS Employee | Shasta-Trinity National Forest, California</p>
+                    <ul style="margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.8;">
+                        <li>Lived full-time on-site across a 40-acre off-grid homestead, providing dedicated in-home supportive services (IHSS) and daily care for an elderly resident.</li>
+                        <li>Maintained autonomous off-grid infrastructure—solar arrays, micro-hydro/water storage, backup generators, and forestry fire-mitigation perimeters.</li>
+                        <li>Applied permaculture design principles to build regenerative soil systems, closed-loop water catchment, and resilient food-forest ecosystems.</li>
+                    </ul>
+                </li>
+                <li class="timeline-item">
+                    <span class="tag">2020 — 2022</span>
+                    <h3>Facilities Manager</h3>
+                    <p>Casino & Gaming Operations | San Francisco Bay Area</p>
+                    <ul style="margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.8;">
+                        <li>Directed 24/7 facility infrastructure for a high-volume casino complex, overseeing mission-critical HVAC, high-voltage electrical, plumbing, and life-safety systems.</li>
+                        <li>Led cross-functional maintenance teams and vendor contractors to ensure zero-downtime operation across gaming floors and hospitality spaces.</li>
+                        <li>Managed preventative maintenance schedules, capital upgrades, and strict regulatory safety compliance under continuous public occupancy.</li>
+                    </ul>
+                </li>
+                <li class="timeline-item">
+                    <span class="tag">2003 — 2020</span>
+                    <h3>Lead HVAC/R Technician</h3>
+                    <p>Commercial & Industrial Systems | San Francisco Bay Area</p>
+                    <ul style="margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.8;">
+                        <li>Diagnosed and repaired complex industrial cooling and heating loops.</li>
+                        <li>Managed high-stakes mechanical logic for large-scale facilities.</li>
+                        <li>Expertise in thermal dynamics and pressure-controlled systems.</li>
+                    </ul>
+                </li>
+            </ol>
         </section>
 
         <!-- Skills Section -->
@@ -364,6 +506,12 @@
 
     <footer>
         <div class="container">
+            <div class="footer-rule" aria-hidden="true"></div>
+            <div class="footer-links">
+                <a href="mailto:johnny.pieretti@proton.me?subject=Portfolio%20Inquiry">Email</a>
+                <span aria-hidden="true">·</span>
+                <a href="#home">Back to top ↑</a>
+            </div>
             <p>&copy; 2026 Johnny Pieretti. Built with the Granite Web Design Protocol.</p>
         </div>
     </footer>
@@ -403,6 +551,32 @@
         window.addEventListener('resize', revealSections, { passive: true });
         window.addEventListener('load', revealSections);
         revealSections();
+
+        // Mobile navigation toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('primaryNav');
+
+        if (navToggle && navLinks) {
+            navToggle.addEventListener('click', () => {
+                const open = navLinks.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', String(open));
+            });
+
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                    navLinks.classList.remove('open');
+                    navToggle.setAttribute('aria-expanded', 'false');
+                    navToggle.focus();
+                }
+            });
+        }
     </script>
 </body>
 </html>
