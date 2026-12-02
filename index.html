@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Johnny Pieretti | AI Engineer & Systems Designer</title>
+    <style>
+        :root {
+            /* Dark Mode - Granite Spec */
+            --bg: #1E1E1E;
+            --text: #E0E0E0;
+            --heading: #FFFFFF;
+            --accent: #FF6F91;
+            --border: #333333;
+            --card-bg: #2A2A2A;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Layout Rules - Granite Spec */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero stays visible immediately above the fold */
+        section.hero {
+            opacity: 1;
+            transform: none;
+            padding-top: 4rem;
+        }
+
+        /* Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 4rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section - Granite Spec */
+        .hero {
+            min-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .hero { min-height: 80vh; }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: var(--heading);
+            line-height: 1;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--accent);
+            font-weight: 400;
+            max-width: 600px;
+        }
+
+        /* Grid System - Granite Spec */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--heading);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        h3 {
+            color: var(--heading);
+            margin-bottom: 0.5rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills/Tags List */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--border);
+            color: var(--text);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Timeline/Experience */
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -5px;
+            top: 0;
+            width: 9px;
+            height: 9px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text);
+            opacity: 0.7;
+        }
+
+        /* Jelly UI - Smooth Interaction Styles */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.5s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            transform: scale(1.08);
+        }
+
+        .btn:active {
+            transform: scale(0.9, 1.15);
+            transition: all 0.1s;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <div style="font-weight: 800; letter-spacing: -1px; font-size: 1.2rem;">JP.</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero container visible">
+            <h1>Johnny Pieretti</h1>
+            <div class="subtitle">Architecting <strong>Agentic Workflows</strong> and <strong>AI Systems</strong> to bridge the gap between digital intelligence and physical reality.</div>
+            <div style="margin-top: 2rem;">
+                <a href="#about" class="btn">Explore My Path</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="container">
+            <h2>The Intersection</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>The Technician</h3>
+                    <p>20 years of managing complex mechanical feedback loops in industrial HVAC/R systems across the San Francisco Bay Area. I understand how large-scale, interconnected systems react to environmental variables.</p>
+                </div>
+                <div class="card">
+                    <h3>The Student</h3>
+                    <p>Currently specializing in AI Engineering (Graduating May 2027). I focus on orchestrating diverse AI models and software into creative, high-impact workflows—assembling modular intelligence into seamless systems that solve complexity and simplify life.</p>
+                </div>
+                <div class="card">
+                    <h3>The Steward</h3>
+                    <p>Living off-grid in New Mexico. Certified in Permaculture Design. I am investigating how decentralized AI and cybernetic control can optimize regenerative agriculture and local resource management.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="container">
+            <h2>Journey</h2>
+            <div class="timeline-item">
+                <span class="tag">Present</span>
+                <h3>AI Engineering Student</h3>
+                <p>Focusing on local model inference, retrieval-augmented generation (RAG), and full-stack AI integration. Bridging the gap between deterministic code and self-hosted, probabilistic intelligence.</p>
+            </div>
+            <div class="timeline-item">
+                <span class="tag">2023 — 2025</span>
+                <h3>Caretaker & Permaculture Design Student</h3>
+                <p>IHSS Employee | Shasta-Trinity National Forest, California</p>
+                <ul style="margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.8;">
+                    <li>Lived full-time on-site across a 40-acre off-grid homestead, providing dedicated in-home supportive services (IHSS) and daily care for an elderly resident.</li>
+                    <li>Maintained autonomous off-grid infrastructure—solar arrays, micro-hydro/water storage, backup generators, and forestry fire-mitigation perimeters.</li>
+                    <li>Applied permaculture design principles to build regenerative soil systems, closed-loop water catchment, and resilient food-forest ecosystems.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <span class="tag">2020 — 2022</span>
+                <h3>Facilities Manager</h3>
+                <p>Casino & Gaming Operations | San Francisco Bay Area</p>
+                <ul style="margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.8;">
+                    <li>Directed 24/7 facility infrastructure for a high-volume casino complex, overseeing mission-critical HVAC, high-voltage electrical, plumbing, and life-safety systems.</li>
+                    <li>Led cross-functional maintenance teams and vendor contractors to ensure zero-downtime operation across gaming floors and hospitality spaces.</li>
+                    <li>Managed preventative maintenance schedules, capital upgrades, and strict regulatory safety compliance under continuous public occupancy.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <span class="tag">2003 — 2020</span>
+                <h3>Lead HVAC/R Technician</h3>
+                <p>Commercial & Industrial Systems | San Francisco Bay Area</p>
+                <ul style="margin-left: 1.2rem; font-size: 0.9rem; opacity: 0.8;">
+                    <li>Diagnosed and repaired complex industrial cooling and heating loops.</li>
+                    <li>Managed high-stakes mechanical logic for large-scale facilities.</li>
+                    <li>Expertise in thermal dynamics and pressure-controlled systems.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="container">
+            <h2>Capabilities</h2>
+            <div class="grid">
+                <div>
+                    <h3>Technical (AI/Software)</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">Neural Networks</span>
+                        <span class="skill-tag">Data Science</span>
+                        <span class="skill-tag">Linux/Bash</span>
+                        <span class="skill-tag">Embedded Systems</span>
+                    </div>
+                </div>
+                <div>
+                    <h3>Systems & Nature</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">Permaculture Design</span>
+                        <span class="skill-tag">Cybernetics</span>
+                        <span class="skill-tag">Industrial HVAC/R</span>
+                        <span class="skill-tag">Off-Grid Energy</span>
+                        <span class="skill-tag">Systems Thinking</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="container" style="padding-top: 8rem;">
+            <div class="card" style="text-align: center;">
+                <h2>Let's Build a Feedback Loop</h2>
+                <p>Interested in AI for sustainability, cybernetic systems, or industrial intelligence?</p>
+                <div style="margin-top: 1.5rem;">
+                    <a href="mailto:johnny.pieretti@proton.me?subject=Portfolio%20Inquiry" class="btn">Send an Email</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Johnny Pieretti. Built with the Granite Web Design Protocol.</p>
+        </div>
+    </footer>
+
+    <script>
+        function revealSections() {
+            const sections = document.querySelectorAll('section');
+            const triggerBottom = window.innerHeight * 0.92;
+
+            sections.forEach(section => {
+                const top = section.getBoundingClientRect().top;
+                if (top < triggerBottom) {
+                    section.classList.add('visible');
+                }
+            });
+        }
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.05,
+                rootMargin: '0px 0px -20px 0px'
+            });
+
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        window.addEventListener('scroll', revealSections, { passive: true });
+        window.addEventListener('resize', revealSections, { passive: true });
+        window.addEventListener('load', revealSections);
+        revealSections();
+    </script>
+</body>
+</html>
